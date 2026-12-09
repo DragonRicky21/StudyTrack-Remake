@@ -1,0 +1,22 @@
+classDiagram
+ class Assignment {
+  +id, ownerId, course, title
+  +dueDate, estimatedMinutes
+  +difficulty, status
+  +updateDetails(); complete()
+ }
+ class AssignmentService {
+  +create(owner, data)
+  +list(owner); update(owner, id)
+  +complete(owner, id)
+  +delete(owner, id)
+ }
+ class AssignmentRepository {
+  +findOwned(owner, id)
+  +listOwned(owner)
+  +save(assignment)
+  +deleteOwned(owner, id)
+ }
+ AssignmentService --> Assignment : manages
+ AssignmentService --> AssignmentRepository : delegates
+ AssignmentRepository --> Assignment : persists

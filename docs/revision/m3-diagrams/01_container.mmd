@@ -1,0 +1,5 @@
+flowchart TD
+ B[Student / browser and web UI] -->|HTTPS / JSON| A[Authenticated API]
+ A -->|Owner-scoped queries| DB[(Relational database)]
+ A -->|Plan request| P[Planner service]
+ P -->|Sanitized HTTPS request| X[Optional external AI provider]

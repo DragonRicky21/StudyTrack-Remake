@@ -1,0 +1,8 @@
+flowchart TD
+ G[GitHub main] --> C[GitHub Actions]
+ C --> R[GHCR production image]
+ R --> W[Railway FastAPI web service / local planner]
+ U[Student browser] -->|HTTPS| W
+ W -->|Private network| DB[(Railway PostgreSQL / volume)]
+ W -->|Optional consent / HTTPS| AI[External AI provider]
+ S[Railway variables] -.-> W

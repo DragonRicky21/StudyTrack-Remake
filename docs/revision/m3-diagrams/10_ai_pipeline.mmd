@@ -1,0 +1,7 @@
+flowchart TD
+ V{Required inputs valid?} -->|No| E[Field-specific errors]
+ V -->|Yes| M[Minimize task data]
+ M --> P[Bounded AI request]
+ P --> C{Valid output and confidence >= 0.70 within 8 seconds?}
+ C -->|Yes| A[Explain recommendation and source]
+ C -->|No| F[Deadline-first fallback and reason]

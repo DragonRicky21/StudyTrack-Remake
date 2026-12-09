@@ -1,0 +1,22 @@
+# StudyTrack post-grading revision — December 9, 2026
+
+This package is a proposed revision of the supplied GitHub export (base commit `f7ff9193a2cd6a6cad8995cc79dee6756117c4a0`). It does not alter the shared repository, the original deadlines, or original team attribution. Obtain instructor permission before resubmission. Review and run these changes yourself before committing them.
+
+## What changed
+
+- M3: editable corrected design sources in `m3-diagrams/`; the separately supplied revised PDF describes the proposed design, not the final database schema. Current implementation diagrams remain in `docs/diagrams/`.
+- M4: real PostgreSQL integration tests in `tests/test_postgresql.py` and a Compose startup/volume restart verification in `scripts/compose_verify.py` (plus web health check).
+- M5: PR and main-branch CI jobs for PostgreSQL, Docker persistence, k6 local HTTP load, pip-audit and Bandit; expanded mypy scope; image promotion waits for all jobs. Added responsive and keyboard checks to Playwright journey. Fixed password echo in validation errors with a regression test; preserved field-specific errors.
+- M6: `/version` exposes the image's Git SHA (not a secret), workflow checks public HTTPS health and exact release revision. Original deployment still needs a second real deployment and screenshot evidence. The release identity endpoint has a local regression test.
+
+## Run the new checks
+
+1. Create a branch in the authorized Git clone. Copy only the changed files listed in `CHANGESET.txt` from the ZIP. Do not copy a `.git` directory or overwrite unrelated teammate work. Review the changes locally and commit with your actual identity/date.
+2. Open a pull request targeting `main`. Wait for the `checks`, `postgres`, `compose-load` and `security` jobs; download their artifacts. Correct failures rather than bypassing checks. Ask an authorized teammate to perform a genuine review and approve only after inspection. If permitted, enable branch protection/rulesets requiring these checks and reviews; record screenshots. If the owner cannot enable this, report the limitation.
+3. For an isolated local Docker verification, set a fresh `.env` from `.env.example` (no production credentials). Use a unique Compose project name and an unused localhost port 8000. Run `docker compose up --build -d --wait`, `python scripts/compose_verify.py seed <temporary-state-file>`, `docker compose exec -T web sh scripts/smoke.sh`, `docker compose down`, `docker compose up -d --wait`, and `python scripts/compose_verify.py check <same-temporary-state-file>`. Keep volumes on the first down. Use only disposable test accounts; never run the destructive cleanup on an existing database. The CI job runs these steps in a disposable environment.
+4. For the live service, configure repository variable `STUDYTRACK_PUBLIC_URL` to the approved Railway HTTPS URL. Once a reviewed merge passes all checks and the image is promoted, record the original and new Railway deployment timestamps/digests and confirm whether auto-update actually occurred without manual intervention. Run **Verify live deployment** via Actions, entering the exact deployed main commit SHA. Save its artifact and capture Railway and live site screenshots with secrets redacted. A green manual workflow proves the live revision and health; the Railway history is still needed to establish automatic redeploy.
+5. Collect three independent, consenting outside-team acceptance records from real people on the deployed URL. Record their device, task times, pass/fail, feedback and any retest. Record the backup demo video. Tag the actual revised release only after verification and instructor approval; don't move historical tags or backdate commits. Update the contribution table using actual PR, commit and review URLs.
+
+## Evidence interpretation
+
+The k6 run measures HTTP API response time on local Docker with PostgreSQL, not production/browser latency. Its 500-record read, create, and plan thresholds are aligned with NFR-01 through NFR-03, but the 2-second dashboard UI and first-use usability need separate browser/participant evidence. The keyboard audit exercises principal dashboard controls, not full accessibility conformance. The AI 98% metric is agreement with synthetic rules, not real student outcomes. Live third-party AI, independent acceptance, live load testing and deployment verification are not claimed. See `evidence/revision/` for local logs. No GitHub or Railway changes have been published.

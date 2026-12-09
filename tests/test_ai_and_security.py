@@ -145,3 +145,12 @@ def test_root_loads_javascript_and_stylesheets_from_static_mount(client):
     assert 'href="/static/style.css"' in html
     assert client.get('/static/app.js').status_code == 200
     assert client.get('/static/style.css').status_code == 200
+
+
+def test_validation_error_does_not_echo_password(client):
+    password = "short7"
+    response = client.post("/api/register", json={"name": "Student", "email": "student@example.test", "password": password})
+    assert response.status_code == 422
+    assert password not in response.text
+    assert any(error["loc"][-1] == "password" for error in response.json()["detail"])
+    assert all("input" not in error for error in response.json()["detail"])

@@ -1,0 +1,11 @@
+stateDiagram-v2
+ [*] --> NotStarted
+ NotStarted --> InProgress: start
+ InProgress --> NotStarted: reset
+ NotStarted --> Completed: complete
+ InProgress --> Completed: complete
+ Completed --> InProgress: reopen
+ NotStarted --> Deleted: confirm delete
+ InProgress --> Deleted: confirm delete
+ Completed --> Deleted: confirm delete
+ Deleted --> [*]

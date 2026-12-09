@@ -1,0 +1,16 @@
+sequenceDiagram
+ participant P0 as Student
+ participant P1 as Web UI
+ participant P2 as API
+ participant P3 as Database
+ P0->>P1: Open dashboard
+ P1->>P2: GET assignments
+ alt Unauthenticated
+ P2-->>P1: 401: sign in
+ else Authenticated
+ P2->>P3: Read owner records
+ P3-->>P2: Owned records
+ P2->>P2: Sort / flag overdue
+ P2-->>P1: 200: list or empty
+ end
+ P1-->>P0: Render result

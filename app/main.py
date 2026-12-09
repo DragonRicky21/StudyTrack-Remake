@@ -17,7 +17,8 @@ from urllib import request as urlrequest
 from urllib.parse import urlparse
 
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String, create_engine, select
@@ -228,6 +229,13 @@ def create_app(database_url: str | None = None, secret_key: str | None = None) -
                        same_site="lax", https_only=os.getenv("COOKIE_SECURE", "false").lower() == "true")
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
+        # Retain field-specific validation while never echoing raw input, including passwords.
+        details = [{"loc": list(error["loc"]), "msg": error["msg"], "type": error["type"]}
+                   for error in exc.errors()]
+        return JSONResponse(status_code=422, content={"detail": details})
+
     def db_session():
         with sessions() as db:
             yield db
@@ -256,6 +264,10 @@ def create_app(database_url: str | None = None, secret_key: str | None = None) -
     def health(db: Session = Depends(db_session)):
         db.execute(select(1)).one()
         return {"status": "ok", "database": "connected"}
+
+    @app.get("/version")
+    def version() -> dict[str, str]:
+        return {"revision": os.getenv("STUDYTRACK_REVISION", "local")}
 
     @app.post("/api/register", status_code=201)
     def register(payload: RegisterPayload, request: Request, db: Session = Depends(db_session)):

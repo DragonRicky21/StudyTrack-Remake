@@ -1,0 +1,17 @@
+sequenceDiagram
+ participant P0 as Student
+ participant P1 as Web UI
+ participant P2 as API
+ participant P3 as Database
+ P0->>P1: Submit assignment
+ P1->>P2: POST assignment
+ alt Session invalid
+ P2-->>P1: 401: sign in
+ else Fields invalid
+ P2-->>P1: 422: field errors
+ else Valid session and fields
+ P2->>P3: Insert owned record
+ P3-->>P2: Saved record
+ P2-->>P1: 201: assignment
+ end
+ P1-->>P0: Show result

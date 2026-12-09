@@ -1,0 +1,9 @@
+flowchart TD
+ R[Git repository / PR review] --> CI[Lint / tests / scan]
+ CI --> B[Build / staging tests]
+ B --> A[Approval]
+ A --> W[Production UI / API]
+ W --> DB[(Managed database)]
+ W --> P[Planner module / optional AI]
+ S[Secrets manager] -.-> W
+ S -.-> P

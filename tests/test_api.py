@@ -130,3 +130,8 @@ def test_high_confidence_ai_response_can_be_shown(logged_in, assignment_payload,
     assert result["mode"] == "ai"
     assert result["confidence"] == 0.83
     assert result["items"][0]["reason"] == "Due soon"
+
+
+def test_revision_endpoint(client, monkeypatch):
+    monkeypatch.setenv("STUDYTRACK_REVISION", "revision-test-sha")
+    assert client.get("/version").json() == {"revision": "revision-test-sha"}

@@ -50,3 +50,7 @@ docker compose down
 ```
 
 Only store live secrets in Railway's variable settings or GitHub Secrets. Do not commit `.env` files or access tokens.
+
+## Revision verification
+
+The updated image records its Git commit SHA in `STUDYTRACK_REVISION`, exposed by `GET /version`. After promotion and Railway deployment, run `Verify live deployment` with the expected SHA and repository variable `STUDYTRACK_PUBLIC_URL`. The workflow is manually dispatched (not scheduled), checks HTTPS `/health` and `/version`, and uploads the results. Compare Railway deployment history and image digests to establish whether the service automatically picked up the image. This verification has not yet been performed on the revised release.

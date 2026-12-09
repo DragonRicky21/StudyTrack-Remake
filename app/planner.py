@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from datetime import date
 from functools import lru_cache
-from typing import Protocol
+from typing import Protocol, Sequence
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
@@ -73,7 +73,7 @@ def evaluate_synthetic_model(sample_size: int = 500) -> dict[str, float | int]:
             round(sum(int(a == b) for a, b in zip(actual, expected)) / sample_size, 4)}
 
 
-def local_ml_plan(items: list[PlanningAssignment], available_minutes: int,
+def local_ml_plan(items: Sequence[PlanningAssignment], available_minutes: int,
                   today: date | None = None) -> tuple[list[dict[str, object]], float]:
     """Rank pending assignments with an ML urgency score; bound total allocation."""
     pending = [item for item in items if not item.completed]

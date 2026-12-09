@@ -74,3 +74,6 @@ python scripts/run_e2e.py  # needs a normal browser/network environment
 | NFR-12 | Accessibility | Partly delivered / externally unverified | Keyboard-only audit | See linked implementation and tests |
 
 **Test interpretation:** Automated test results describe local implementation behavior. Live response times, uptime and acceptance outcomes are measured on the deployed service.
+## Post-grading revision checks (pending remote verification)
+
+`tests/test_postgresql.py` uses a disposable PostgreSQL schema for each test, requires a dedicated `*_test` database, and checks CRUD, owner isolation, persistence and fallback. `REQUIRE_POSTGRES=1` makes missing configuration a failure in the PostgreSQL CI job. `scripts/compose_verify.py` exercises a real Compose down/up persistence check; `scripts/load_test.js` is a bounded localhost-only k6 test of a 500-record workload. CI runs `pip-audit` and Bandit and expands the mypy scope. The browser script additionally checks horizontal overflow at 360, 730, 1130 and 1920 px and keyboard focus on principal dashboard controls. These checks need genuine CI artifacts; see [revision evidence instructions](revision/README.md). Local SQLite tests remain separate.

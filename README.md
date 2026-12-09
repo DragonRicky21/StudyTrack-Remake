@@ -41,3 +41,7 @@ StudyTrack uses the same Dockerfile locally and in the cloud. Production is desi
 ## Documentation
 
 [Requirements](docs/requirements.md) · [Design](docs/design.md) · [AI planner](docs/ai-feature.md) · [Testing](docs/testing.md) · [Deployment](docs/deployment.md) · [User guide](docs/user-guide.md) · [Team](docs/team-process.md)
+
+## Post-grading revision
+
+See [revision instructions and evidence limits](docs/revision/README.md) for the new PostgreSQL, Compose, CI, k6, security and deployment checks. These are prospective revisions; new external results must be recorded after execution.

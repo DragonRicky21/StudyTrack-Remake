@@ -1,0 +1,21 @@
+sequenceDiagram
+ participant P0 as Student
+ participant P1 as Web UI
+ participant P2 as API
+ participant P3 as Database
+ P0->>P1: Choose action
+ alt Delete cancelled
+ P1-->>P0: Keep assignment
+ else Confirmed / edit / complete
+ P1->>P2: Send mutation
+ P2->>P3: Find owned record
+ P3-->>P2: Record or none
+ alt Invalid / unauthorized
+ P2-->>P1: Error; no write
+ else Valid and owned
+ P2->>P3: Update or delete
+ P3-->>P2: Commit result
+ P2-->>P1: Success
+ end
+ end
+ P1-->>P0: Refresh or show error

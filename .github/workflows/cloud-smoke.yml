@@ -1,0 +1,32 @@
+name: Verify live deployment
+on:
+  workflow_dispatch:
+    inputs:
+      expected_revision:
+        description: 'Exact 40-character Git commit SHA expected on Railway'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  live-smoke:
+    runs-on: ubuntu-latest
+    env:
+      PUBLIC_URL: ${{ vars.STUDYTRACK_PUBLIC_URL }}
+      EXPECTED_REVISION: ${{ inputs.expected_revision }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify public HTTPS health and release identity
+        run: |
+          set -o pipefail
+          mkdir -p evidence/revision
+          test "${PUBLIC_URL#https://}" != "$PUBLIC_URL"
+          echo "$EXPECTED_REVISION" | grep -Eq '^[0-9a-f]{40}$'
+          bash scripts/cloud_smoke.sh "$PUBLIC_URL" | tee evidence/revision/cloud-health.txt
+          body=$(curl --fail --silent --show-error --max-time 10 "${PUBLIC_URL%/}/version")
+          python -c 'import json,sys; assert json.loads(sys.argv[1])["revision"]==sys.argv[2]; print("PASS deployed revision:",sys.argv[2])' "$body" "$EXPECTED_REVISION" | tee evidence/revision/cloud-version.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-deployment-evidence
+          path: evidence/revision/
