@@ -1,0 +1,18 @@
+flowchart TD
+  Start[Student selects available minutes] --> Validate{Valid duration and active assignments?}
+  Validate -- No --> Error[Field-specific error / empty-state notice]
+  Validate -- Yes --> Consent{External AI explicitly selected?}
+  Consent -- No --> Features[Numeric-only feature extraction: due date, difficulty, time]
+  Features --> Model[Locally trained logistic regression on synthetic rule labels]
+  Model --> Gate{Model confidence >= 0.70?}
+  Gate -- Yes --> Show[Show ranked plan with reasons and caveat]
+  Gate -- No --> Fallback[Deadline-first deterministic plan]
+  Consent -- Yes --> Minimize[Remove name, email, password; bounded planning prompt]
+  Minimize --> Provider{HTTPS provider configured and responds <= 7s?}
+  Provider -- No --> Fallback
+  Provider -- Yes --> Inspect{IDs valid and confidence >= 0.70?}
+  Inspect -- No --> Fallback
+  Inspect -- Yes --> Show
+  Fallback --> Notice[Display clear fallback notice; do not modify records]
+  Show --> End[Student can follow or ignore suggestions]
+  Notice --> End

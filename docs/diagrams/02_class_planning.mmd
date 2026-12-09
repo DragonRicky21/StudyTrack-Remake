@@ -1,0 +1,24 @@
+classDiagram
+  class PlanningAssignment {
+    <<protocol>>
+    +int id
+    +date due_date
+    +str difficulty
+    +int estimated_minutes
+    +bool completed
+  }
+  class LocalMLPlanner {
+    +assignment_features(days, difficulty, minutes)
+    +get_model()
+    +local_ml_plan(items, available_minutes)
+    +evaluate_synthetic_model(sample_size)
+  }
+  class DeadlineFallback {
+    +fallback_plan(items, available_minutes)
+  }
+  class ExternalLLMPlanner {
+    +external_ai_plan(items, available_minutes)
+  }
+  LocalMLPlanner ..> PlanningAssignment : reads
+  DeadlineFallback ..> PlanningAssignment : reads
+  ExternalLLMPlanner ..> PlanningAssignment : reads

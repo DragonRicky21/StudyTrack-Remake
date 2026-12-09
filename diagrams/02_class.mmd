@@ -1,0 +1,60 @@
+classDiagram
+    class StudentAccount {
+      +id: UUID
+      +email: string
+      +passwordHash: string
+      +authenticate()
+      +endSession()
+    }
+    class Assignment {
+      +id: UUID
+      +ownerId: UUID
+      +course: string
+      +title: string
+      +dueDate: date
+      +estimatedMinutes: int
+      +difficulty: Difficulty
+      +status: AssignmentStatus
+      +updateDetails()
+      +complete()
+    }
+    class AssignmentService {
+      +createAssignment()
+      +listActive()
+      +updateAssignment()
+      +completeAssignment()
+      +deleteAssignment()
+    }
+    class StudyPlanRequest {
+      +availableMinutes: int
+      +requestedAt: datetime
+      +validate()
+    }
+    class StudyPlan {
+      +id: UUID
+      +confidence: decimal
+      +source: PlanSource
+      +notice: string
+      +items: List~PlanItem~
+    }
+    class PlanItem {
+      +assignmentId: UUID
+      +position: int
+      +suggestedMinutes: int
+      +explanation: string
+    }
+    class PlannerService {
+      +generatePlan()
+      +validateCandidate()
+      +deadlineFallback()
+    }
+    class AIProviderGateway {
+      +requestCandidatePlan()
+    }
+    StudentAccount "1" --> "0..*" Assignment : owns
+    AssignmentService --> Assignment : manages
+    PlannerService --> StudyPlanRequest : receives
+    PlannerService --> StudyPlan : produces
+    StudyPlan "1" *-- "0..*" PlanItem : contains
+    PlanItem --> Assignment : references
+    PlannerService --> AIProviderGateway : requests

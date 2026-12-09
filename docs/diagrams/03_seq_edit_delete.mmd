@@ -1,0 +1,27 @@
+sequenceDiagram
+  autonumber
+  actor Student
+  participant UI as Browser UI
+  participant API as FastAPI
+  participant DB as PostgreSQL
+  Student->>UI: Edit or delete assignment
+  alt Edit
+    UI->>API: PUT /api/assignments/{id}
+    API->>DB: Find current user's assignment
+    alt Not owned or invalid
+      API-->>UI: HTTP 404 or 422
+    else Valid and owned
+      API->>DB: Commit updated details
+      API-->>UI: HTTP 200 + updated item
+    end
+  else Delete
+    UI-->>Student: Show confirmation dialog
+    alt Cancel
+      UI-->>Student: Leave assignment unchanged
+    else Confirm
+      UI->>API: DELETE /api/assignments/{id}
+      API->>DB: Delete only if owned
+      DB-->>API: Deleted or missing
+      API-->>UI: HTTP 200 or 404
+    end
+  end

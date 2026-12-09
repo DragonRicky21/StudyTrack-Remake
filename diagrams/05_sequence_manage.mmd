@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor Student
+    participant UI as Web UI
+    participant API as Assignment API
+    participant DB as Data Store
+    Student->>UI: Edit / complete / request delete
+    alt Delete requested
+      UI-->>Student: Ask for confirmation
+      Student->>UI: Confirm or cancel
+    end
+    opt Confirmed mutation
+      UI->>API: PATCH or DELETE owned assignment
+      API->>DB: Verify owner + apply valid change
+      alt Validation fails or ID not owned
+        DB-->>API: Reject; no modification
+        API-->>UI: Error / access denied
+      else Saved
+        DB-->>API: Updated or deleted
+        API-->>UI: Success response
+      end
+      UI-->>Student: Updated list or error
+    end

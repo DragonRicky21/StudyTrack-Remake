@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> NotStarted: create assignment
+    NotStarted --> InProgress: student starts work
+    InProgress --> NotStarted: reset status
+    NotStarted --> Completed: mark complete
+    InProgress --> Completed: mark complete
+    Completed --> InProgress: reopen work
+    NotStarted --> Deleted: delete + confirm
+    InProgress --> Deleted: delete + confirm
+    Completed --> Deleted: delete + confirm
+    Deleted --> [*]
+    note right of Deleted
+      No longer shown in active list;
+      deletion policy controls removal.
+    end note

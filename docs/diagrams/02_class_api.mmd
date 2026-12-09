@@ -1,0 +1,30 @@
+classDiagram
+  class RegisterPayload {
+    +str name
+    +str email
+    +str password
+    +normalize_email()
+  }
+  class AssignmentPayload {
+    +str course
+    +str title
+    +date due_date
+    +int estimated_minutes
+    +difficulty
+  }
+  class PlanPayload {
+    +int available_minutes
+    +bool allow_external_ai
+  }
+  class AssignmentRoutes {
+    +create_assignment()
+    +list_assignments()
+    +update_assignment()
+    +set_completion()
+    +delete_assignment()
+  }
+  class PlanRoutes {
+    +plan()
+  }
+  AssignmentRoutes ..> AssignmentPayload : validates
+  PlanRoutes ..> PlanPayload : validates

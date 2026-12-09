@@ -1,0 +1,21 @@
+flowchart TB
+    subgraph Workstation[Developer Workstation]
+      Source[Git repo / Mermaid sources]
+    end
+    subgraph CI[CI/CD Pipeline]
+      Checks[Lint, unit tests, security checks]
+      Build[Build versioned web/API artifacts]
+    end
+    subgraph Staging[Staging Environment]
+      SW[Staging Web] --> SA[Staging API] --> SD[(Test Database)]
+    end
+    subgraph Production[Production Environment]
+      W[Static Web Host] -->|TLS| A[API Runtime]
+      A -->|TLS / credentials| D[(Managed Database)]
+      A --> P[Planner Service]
+      P -->|TLS| M[External Model API]
+      S[Secrets Manager] -. runtime injection .-> A
+      S -. runtime injection .-> P
+    end
+    Source --> Checks --> Build --> SW
+    Build -->|Approval + release| W

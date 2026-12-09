@@ -1,0 +1,27 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E9", "F"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["app/main.py"]
+ignore_missing_imports = true
+follow_imports = "skip"
+disallow_untyped_defs = false
+check_untyped_defs = false
+
+[tool.coverage.run]
+branch = true
+source = ["app"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 70

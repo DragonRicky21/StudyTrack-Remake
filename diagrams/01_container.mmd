@@ -1,0 +1,9 @@
+flowchart LR
+    Student[Student / Browser] -->|HTTPS| UI[StudyTrack Web UI]
+    UI -->|HTTPS JSON| API[Application API]
+    API -->|Authenticated queries| DB[(Assignment Database)]
+    API -->|Bounded planning request| Planner[Planning Service]
+    Planner -->|Sanitized prompt via HTTPS| AI[External AI Provider]
+    AI -->|Candidate plan| Planner
+    Planner -->|Validated plan or fallback| API
+    API -->|Dashboard + plan| UI

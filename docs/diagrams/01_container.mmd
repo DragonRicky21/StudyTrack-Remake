@@ -1,0 +1,7 @@
+flowchart LR
+  Student([Student]) -->|HTTPS| Browser[Web browser]
+  Browser -->|HTTPS JSON| App[StudyTrack Web / API<br/>Railway Docker service]
+  App -->|SQL private network| DB[(Railway PostgreSQL<br/>Persistent database)]
+  App -->|In-process features| Local[Local study planner]
+  App -->|Confidence below 0.70| Fallback[Deadline-based fallback]
+  App -.->|Opt-in HTTPS| External[Optional external AI API]

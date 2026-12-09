@@ -1,0 +1,15 @@
+flowchart TD
+    A[Student requests plan] --> B[Validate available time and assignments]
+    B --> C{Enough valid data?}
+    C -- No --> E[Show required-field errors]
+    C -- Yes --> D[Minimize data and build constrained planning prompt]
+    D --> F[Call proposed LLM API; max 8 seconds]
+    F --> G{Response in time and valid schema?}
+    G -- No --> H[Deadline-first deterministic fallback]
+    G -- Yes --> I[Validate IDs, allocations, explanations; derive confidence]
+    I --> J{Confidence >= 0.70?}
+    J -- No --> H
+    J -- Yes --> K[Explainable suggested plan]
+    H --> L[Display fallback notice and editable plan]
+    K --> M[Display AI suggestion with non-authoritative notice]
+    E --> N[Return to data entry]

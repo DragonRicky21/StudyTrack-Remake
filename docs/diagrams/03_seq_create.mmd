@@ -1,0 +1,22 @@
+sequenceDiagram
+  autonumber
+  actor Student
+  participant UI as Browser UI
+  participant API as FastAPI
+  participant DB as PostgreSQL
+  Student->>UI: Submit course, title, date, time, difficulty
+  UI->>API: POST /api/assignments
+  API->>API: Authenticate session and validate payload
+  alt Bad input or no session
+    API-->>UI: HTTP 401 or 422 + field error
+    UI-->>Student: Show error; preserve form
+  else Valid input
+    API->>DB: Insert assignment for current user
+    DB-->>API: Committed record ID
+    API-->>UI: HTTP 201 + saved record
+    UI->>API: GET /api/assignments
+    API->>DB: Query own assignments
+    DB-->>API: Current list
+    API-->>UI: Updated list
+    UI-->>Student: Show saved assignment
+  end

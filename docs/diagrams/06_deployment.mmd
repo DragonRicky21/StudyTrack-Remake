@@ -1,0 +1,11 @@
+flowchart TB
+  PR[Feature branch / pull request] --> CI[GitHub Actions<br/>Tests lint typecheck and browser E2E]
+  CI -->|Reviewed merge| Main[main branch]
+  Main --> Build[CI builds Docker image tagged with commit SHA]
+  Build --> Test[Container smoke check]
+  Test -->|Pass| Promote[Promote verified image to GHCR production tag]
+  Promote -->|Image auto update| Railway[Railway web service HTTPS]
+  Railway --> PG[(Railway Postgres persistent storage)]
+  Railway --> Health[/health and database readiness]
+  Config[Railway secret variables] -.-> Railway
+  Health --> Monitoring[Public URL smoke monitoring]

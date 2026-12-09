@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudyTrack student assignment planner prototype">
+  <title>StudyTrack | Working Demo</title>
+  <style>
+:root{--ink:#182333;--text:#2c3445;--muted:#788396;--bg:#f5f7fb;--line:#e8ecf4;--purple:#6659dc;--purple-dark:#5348c7;--green:#168866;--shadow:0 10px 34px rgba(32,48,79,.055)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bcb5ff;outline-offset:2px}.layout{min-height:100vh;display:grid;grid-template-columns:228px minmax(0,1fr)}.sidebar{background:#191e35;color:#fff;display:flex;flex-direction:column;padding:32px 20px}.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 0}.brand-icon{background:linear-gradient(145deg,#978afb,#5b50d7);width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:23px;font-weight:800;position:relative}.brand-icon span{position:absolute;right:8px;top:3px;font-size:13px;color:#d6f2ff}.brand strong{display:block;font-size:18px;letter-spacing:-.4px}.brand small{display:block;color:#a1abc4;font-size:11px;margin-top:-2px}.section-caption{color:#75829f;letter-spacing:1.9px;font-size:10px;font-weight:800;margin:54px 11px 15px}nav{display:flex;flex-direction:column;gap:8px}.nav-link{padding:13px 11px;border-radius:10px;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:650}.nav-link.selected{background:#333450;color:#fff}.nav-link.muted-nav{color:#a1abc4}.nav-icon{display:inline-grid;place-items:center;font-size:18px;width:23px}.nav-dot{margin-left:auto;background:#a29af9;border-radius:50%;width:7px;height:7px}.coming{margin-left:auto;font-size:10px;color:#d2c9ff;background:#373353;border-radius:6px;padding:3px 7px}.sidebar-footer{margin-top:auto;background:#292e49;border:1px solid #3e4566;border-radius:15px;padding:18px}.progress-icon{background:#3a675e;color:#bbffdf;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;font-weight:900;margin-bottom:15px}.sidebar-footer strong{font-size:12px}.sidebar-footer p{color:#b7bfd3;font-size:11px;line-height:1.6;margin:6px 0 13px}.future{background:#373a57;border-radius:8px;color:#c6c7e1;padding:9px;font-size:10px;text-align:center}
+.main{width:100%;max-width:1510px;margin:auto;padding:27px 35px 22px}.upperline{display:flex;justify-content:space-between;align-items:center;margin-bottom:21px}.crumb{color:#8a96a8;font-size:12px}.crumb span{color:#c5cbd7;padding:0 8px}.prototype-pill{font-size:10px;letter-spacing:1px;font-weight:800;color:#417b67;display:flex;align-items:center;gap:8px;background:#e8f7ee;padding:7px 12px;border-radius:100px}.green-dot{width:7px;height:7px;border-radius:50%;background:#36b47e}.hero{min-height:225px;background:linear-gradient(115deg,#6759dd 0%,#7c6fe6 61%,#9089eb 100%);border-radius:19px;display:flex;position:relative;overflow:hidden;box-shadow:0 16px 40px rgba(100,88,210,.16)}.hero-copy{position:relative;z-index:2;padding:27px 38px;color:white;width:58%}.eyebrow{font-size:10px;letter-spacing:1.55px;font-weight:800;color:#8881c4;margin:0 0 5px}.hero-eyebrow{color:#ddd9ff;margin-bottom:10px}.hero h1{font-size:30px;line-height:1.13;letter-spacing:-.8px;margin:0}.hero h1 em{font-style:normal;color:#eae6ff}.hero-copy>p:not(.eyebrow){font-size:12px;color:#eeebff;margin:12px 0 18px;max-width:350px}.hero-button{border:0;background:white;color:#5649cb;padding:10px 17px;border-radius:9px;font-weight:800;font-size:12px;box-shadow:0 7px 17px #4b39ac50}.hero-button span{font-size:18px;vertical-align:-1px;margin-right:5px}.hero-art{position:absolute;right:1%;top:0;width:49%;height:100%}.art-orbit{position:absolute;border-radius:50%;border:1px solid #ffffff38}.orbit-one{height:300px;width:300px;right:11%;top:-32%}.orbit-two{height:410px;width:410px;right:-5%;top:-48%}.art-card{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;color:#2b3251;border-radius:12px;box-shadow:0 14px 30px #3b28842b;padding:12px 18px;transform:rotate(-3deg)}.card-one{right:27%;top:43px}.card-two{right:12%;top:124px;transform:rotate(4deg)}.art-card b{display:block;font-size:11px}.art-card i{display:block;font-style:normal;color:#8792a8;font-size:9px}.art-square{width:35px;height:35px;display:grid;place-items:center;border-radius:9px;font-weight:800;font-size:18px}.art-square.green{background:#def8ef;color:#1b986f}.art-square.purple{background:#e6e4ff;color:#6659dc}.art-spark{position:absolute;right:8%;top:35px;color:#fff9;font-size:23px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin:21px 0}.stat{display:flex;align-items:center;gap:15px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px 22px;box-shadow:var(--shadow)}.stat-icon{width:45px;height:45px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:23px}.purple-icon{background:#eeebff;color:#655bda}.peach-icon{background:#fff1e5;color:#e29d53}.green-icon{background:#e3f7ed;color:#35a67f}.stat-label{color:#717d93;display:block;font-size:12px}.stat strong{display:block;line-height:1.04;font-size:27px;letter-spacing:-1px}.stat small{display:block;color:#99a1ae;font-size:11px;margin-top:3px}
+.work-grid{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(315px,1fr);gap:17px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:23px 24px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.panel h2{font-size:20px;line-height:1.3;margin:0;letter-spacing:-.3px}.panel-sub{font-size:12px;color:#8994a5;margin:8px 0 19px}.section-badge{color:#756bd5;background:#f0edff;border-radius:8px;padding:6px 10px;font-size:10px;font-weight:750}.assignment-list{display:flex;flex-direction:column;gap:10px}.assignment{border:1px solid #edf0f6;border-radius:12px;padding:14px 14px 13px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;transition:border-color .15s}.assignment:hover{border-color:#c9c8f0}.assignment.completed{background:#fcfdfc}.assignment.completed .task-title{text-decoration:line-through;color:#8f9ba6}.task-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.task-title{font-size:13px;line-height:1.3;margin:0;font-weight:750;overflow-wrap:anywhere}.task-course{font-size:11px;color:#888fa4;margin:5px 0 8px}.tags{display:flex;flex-wrap:wrap;gap:5px}.tag{font-size:10px;background:#f1f3f8;color:#626d83;padding:3px 7px;border-radius:6px;font-weight:650}.tag.due{background:#fff1eb;color:#b87746}.tag.done{background:#e8f7ee;color:#208460}.priority{font-size:9px;text-transform:uppercase;font-weight:850;letter-spacing:.5px;padding:4px 7px;border-radius:6px;white-space:nowrap}.priority.high{color:#d06962;background:#fff0ef}.priority.medium{color:#bb8847;background:#fff6e8}.priority.low{color:#29916e;background:#e9f8f0}.task-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}.small-button{padding:7px 9px;font-size:10px;font-weight:750;border-radius:8px;border:1px solid #e4e8f0;background:#fff;color:#526079;white-space:nowrap}.small-button:hover{border-color:#a49bef;color:#5951b6}.small-button.complete-btn{background:#eeeaff;border-color:#eeeaff;color:#5c51c4}.small-button.danger:hover{border-color:#f1bac0;color:#bd5962}.empty{border:1px dashed #d7dbea;padding:34px;text-align:center;color:#7e889b;border-radius:12px}.form-decor{display:grid;place-items:center;background:#f0edff;color:#6c5dda;border-radius:10px;height:32px;width:32px;font-size:21px;font-weight:800}form{display:grid;gap:8px}label{font-size:11px;font-weight:750;color:#516078;margin-top:4px}input,select{width:100%;border:1px solid #e2e7ef;background:#fff;border-radius:9px;padding:11px 12px;color:#30394c;font-size:12px;min-width:0}input::placeholder{color:#afb8c5}select{appearance:auto}.field-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:4px}.field-row>div{display:grid;gap:8px}.primary-button{background:#6558d8;color:white;border:0;border-radius:9px;margin-top:12px;padding:13px 16px;font-weight:800;text-align:left;font-size:12px}.primary-button span{float:right}.primary-button:hover{background:#5145c3}.secondary-button{background:#f2f4f9;color:#536079;border:0;border-radius:8px;padding:11px;font-weight:750}.hidden{display:none!important}.storage-note{display:flex;gap:10px;align-items:flex-start;background:#f5f7fc;padding:13px;margin-top:17px;border-radius:10px}.storage-note>span{font-size:18px;color:#7c78d8}.storage-note p{font-size:10px;color:#8b95a5;margin:0;line-height:1.6}.storage-note strong{color:#617084}.message{font-size:11px;padding:11px 12px;color:#237554;border-radius:8px;background:#e7f7ef;margin:13px 0 0;font-weight:750}.message.error{background:#fff0f0;color:#ae5257}
+.bottomline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;background:white;border:1px solid var(--line);padding:12px 18px;border-radius:11px}.bottomline>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bottomline strong{font-size:11px;color:#3c4660}.bottomline span{font-size:10px;color:#38916b;font-weight:750}.bottomline button{border:1px solid #e4e8f0;background:#fff;border-radius:8px;padding:7px 10px;color:#6c7890;font-weight:700;font-size:10px;white-space:nowrap}.bottomline button:hover{background:#f5f6fa}.footer-note{color:#a0a8b6;font-size:10px;text-align:center;margin:22px 0 0}
+@media(max-width:1130px){.layout{grid-template-columns:190px minmax(0,1fr)}.main{padding:24px}.sidebar{padding:26px 13px}.work-grid{grid-template-columns:1fr}.hero-art{opacity:.6}}
+@media(max-width:730px){.layout{display:block}.sidebar{display:none}.main{padding:14px}.upperline{margin:8px 0 15px}.hero-copy{width:80%;padding:25px}.hero-art{opacity:.18}.stat-grid{grid-template-columns:1fr;gap:9px}.stat{padding:13px 17px}.work-grid{grid-template-columns:1fr}.panel{padding:18px}.bottomline{flex-direction:column;align-items:flex-start}}
+@media(max-width:420px){.hero h1{font-size:25px}.hero-copy{width:100%}.field-row{grid-template-columns:1fr}.assignment{grid-template-columns:1fr}.task-actions{justify-content:flex-start}}
+
+</style>
+  
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">S<span>•</span></div><div><strong>StudyTrack</strong><small>Student productivity</small></div></div>
+      <p class="section-caption">WORKSPACE</p>
+      <nav aria-label="Primary navigation">
+        <div class="nav-link selected"><span class="nav-icon">▦</span> Dashboard <span class="nav-dot"></span></div>
+        <div class="nav-link muted-nav"><span class="nav-icon">✦</span> AI Study Planner <span class="coming">Later</span></div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="progress-icon">✓</div>
+        <strong>November 6 checkpoint</strong>
+        <p>Add, edit, complete, reopen and delete assignments.</p>
+        <div class="future">AI planner not implemented</div>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="upperline"><span class="crumb">Workspace <span>/</span> Dashboard</span><span class="prototype-pill"><span class="green-dot"></span> WORKING PROTOTYPE</span></div>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">YOUR STUDY WORKSPACE</p>
+          <h1>Stay ahead of<br><em>every deadline.</em></h1>
+          <p>One clear place to organize coursework, track progress, and see what's next.</p>
+          <button id="openForm" class="hero-button" type="button"><span>＋</span> Add assignment</button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-card card-one"><span class="art-square green">✓</span><span><b>Submit assignment</b><i>Completed</i></span></div>
+          <div class="art-card card-two"><span class="art-square purple">▦</span><span><b>Upcoming deadline</b><i>Plan ahead</i></span></div>
+          <div class="art-spark">✦</div>
+        </div>
+      </section>
+      <section class="stat-grid" aria-label="Assignment summary">
+        <article class="stat"><span class="stat-icon purple-icon">▤</span><div><span class="stat-label">To do</span><strong id="upcomingCount">0</strong><small>Open assignments</small></div></article>
+        <article class="stat"><span class="stat-icon peach-icon">◷</span><div><span class="stat-label">Due soon</span><strong id="dueSoonCount">0</strong><small>Within 3 days</small></div></article>
+        <article class="stat"><span class="stat-icon green-icon">✓</span><div><span class="stat-label">Completed</span><strong id="completedCount">0</strong><small>Finished assignments</small></div></article>
+      </section>
+      <section class="work-grid">
+        <div class="panel assignments-panel">
+          <div class="panel-head"><div><p class="eyebrow">STAY ON TRACK</p><h2>Assignments</h2></div><span id="listLabel" class="section-badge">Demo data</span></div>
+          <p class="panel-sub">Manage your assignments below. All changes are saved in this browser.</p>
+          <div id="assignmentList" class="assignment-list" aria-live="polite"></div>
+        </div>
+        <div class="panel form-panel" id="formPanel">
+          <div class="panel-head"><div><p class="eyebrow">ORGANIZE YOUR WORK</p><h2 id="formHeading">New assignment</h2></div><span class="form-decor">＋</span></div>
+          <p id="formIntro" class="panel-sub">Add a task and see it appear on your dashboard immediately.</p>
+          <form id="assignmentForm">
+            <label for="course">Course</label><input id="course" name="course" placeholder="e.g. COMP 425" maxlength="80" autocomplete="off" required>
+            <label for="title">Assignment name</label><input id="title" name="title" placeholder="e.g. Design report" maxlength="140" autocomplete="off" required>
+            <div class="field-row"><div><label for="dueDate">Due date</label><input id="dueDate" name="dueDate" type="date" required></div><div><label for="time">Estimated time</label><select id="time" name="time"><option>30 min</option><option>1 hour</option><option selected>2 hours</option><option>3 hours</option><option>4+ hours</option></select></div></div>
+            <label for="difficulty">Difficulty</label><select id="difficulty" name="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
+            <button type="submit" id="submitForm" class="primary-button">Add assignment <span>→</span></button>
+            <button type="button" id="cancelEdit" class="secondary-button hidden">Cancel editing</button>
+          </form>
+          <p id="message" class="message hidden" role="status" aria-live="polite"></p>
+          <div class="storage-note"><span>▣</span><p><strong>Saved in your browser</strong><br>Changes survive page refreshes on this device. No online accounts or cross-device sync yet.</p></div>
+        </div>
+      </section>
+      <section class="bottomline"><div><strong>Prototype scope</strong> <span>✓ Add</span><span>✓ Edit</span><span>✓ Complete / Reopen</span><span>✓ Delete</span><span>✓ Browser storage</span></div><button type="button" id="resetDemo">↺ Reset sample data</button></section>
+      <p class="footer-note">StudyTrack · COMP 425 · Rafael Ramirez &amp; Ricardo Jimenez · AI study planning is planned for a later milestone.</p>
+    </main>
+  </div>
+<script>
+/* StudyTrack prototype — implementation through November 6, 2026.
+   Browser-only app. AI planning / accounts / backend are NOT implemented. */
+"use strict";
+
+const STORAGE_KEY = "studytrack.assignments.v1"; // keeps compatibility with earlier prototypes
+const ALLOWED_DIFFICULTY = ["Easy", "Medium", "Hard"];
+const ALLOWED_TIME = ["30 min", "1 hour", "2 hours", "3 hours", "4+ hours"];
+const ui = Object.fromEntries([
+  "assignmentList", "upcomingCount", "dueSoonCount", "completedCount", "listLabel",
+  "assignmentForm", "formHeading", "formIntro", "course", "title", "dueDate",
+  "time", "difficulty", "submitForm", "cancelEdit", "message", "formPanel", "resetDemo"
+].map(id => [id, document.getElementById(id)]));
+
+function localISO(date) {
+  const yr = date.getFullYear();
+  const mo = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${yr}-${mo}-${day}`;
+}
+function offsetISO(days) {
+  const date = new Date();
+  date.setHours(12, 0, 0, 0); // keep dates stable across daylight saving transitions
+  date.setDate(date.getDate() + days);
+  return localISO(date);
+}
+function prettyDate(iso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || "")) return "Unknown date";
+  const d = new Date(`${iso}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return "Unknown date";
+  return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+}
+function newId() {
+  return `st-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+function priorityFor(difficulty) {
+  return difficulty === "Hard" ? "High" : difficulty === "Medium" ? "Medium" : "Low";
+}
+function sampleAssignments() {
+  return [
+    { id: newId(), course: "COMP 425", title: "Project status update", dueISO: offsetISO(1), time: "1 hour", difficulty: "Medium", completed: false },
+    { id: newId(), course: "DATA 468", title: "Analytics worksheet", dueISO: offsetISO(2), time: "2 hours", difficulty: "Hard", completed: false },
+    { id: newId(), course: "CSCI 410", title: "Chapter reading response", dueISO: offsetISO(6), time: "30 min", difficulty: "Easy", completed: false },
+    { id: newId(), course: "COMP 425", title: "UML diagram review", dueISO: offsetISO(-1), time: "1 hour", difficulty: "Medium", completed: true }
+  ];
+}
+function normalizeRecord(item) {
+  if (!item || typeof item !== "object") return null;
+  const course = String(item.course ?? "").trim().slice(0, 80);
+  const title = String(item.title ?? "").trim().slice(0, 140);
+  let dueISO = typeof item.dueISO === "string" ? item.dueISO : "";
+  // Import old November 6 starter assignments that stored just 'Oct 2' labels.
+  if (!dueISO && typeof item.due === "string") {
+    const old = new Date(`${item.due}, 2026`);
+    if (!Number.isNaN(old.getTime())) dueISO = localISO(old);
+  }
+  if (!course || !title || !/^\d{4}-\d{2}-\d{2}$/.test(dueISO) ||
+      Number.isNaN(new Date(`${dueISO}T12:00:00`).getTime())) return null;
+  return {
+    id: typeof item.id === "string" && item.id ? item.id : newId(),
+    course, title, dueISO,
+    time: ALLOWED_TIME.includes(item.time) ? item.time : "2 hours",
+    difficulty: ALLOWED_DIFFICULTY.includes(item.difficulty) ? item.difficulty : "Medium",
+    completed: item.completed === true
+  };
+}
+let storageAvailable = true;
+function persist(items) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    return true;
+  } catch (error) {
+    storageAvailable = false;
+    console.warn("StudyTrack cannot access local storage:", error);
+    return false;
+  }
+}
+function load() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === null) {
+      const starters = sampleAssignments();
+      persist(starters);
+      return starters;
+    }
+    const parsed = JSON.parse(saved);
+    if (!Array.isArray(parsed)) throw Error("Invalid assignments payload");
+    const normalized = parsed.map(normalizeRecord).filter(Boolean);
+    persist(normalized); // migrate November 6 records to consistent IDs/dates
+    return normalized;
+  } catch (error) {
+    console.warn("Invalid or unavailable stored assignments; using demo data:", error);
+    const starters = sampleAssignments();
+    persist(starters);
+    return starters;
+  }
+}
+let assignments = load();
+let editingId = null;
+let statusTimeout = null;
+function el(tag, className, text) {
+  const n = document.createElement(tag);
+  if (className) n.className = className;
+  if (text !== undefined) n.textContent = String(text);
+  return n;
+}
+function showMessage(text, isError = false) {
+  clearTimeout(statusTimeout);
+  ui.message.textContent = text;
+  ui.message.classList.toggle("error", isError);
+  ui.message.classList.remove("hidden");
+  statusTimeout = setTimeout(() => ui.message.classList.add("hidden"), 5500);
+}
+function createTaskCard(task) {
+  const article = el("article", `assignment${task.completed ? " completed" : ""}`);
+  article.dataset.id = task.id;
+  const info = el("div");
+  const head = el("div", "task-head");
+  head.append(el("h3", "task-title", task.title), el("span", `priority ${priorityFor(task.difficulty).toLowerCase()}`, priorityFor(task.difficulty)));
+  info.append(head, el("p", "task-course", `${task.course}  ·  Due ${prettyDate(task.dueISO)}`));
+  const tags = el("div", "tags");
+  tags.append(el("span", "tag due", prettyDate(task.dueISO)), el("span", "tag", task.time), el("span", "tag", task.difficulty));
+  tags.append(el("span", `tag${task.completed ? " done" : ""}`, task.completed ? "Completed" : "Not started"));
+  info.append(tags);
+  const actions = el("div", "task-actions");
+  for (const [action, label, style] of [
+    ["toggle", task.completed ? "Reopen" : "Complete", "complete-btn"],
+    ["edit", "Edit", ""],
+    ["delete", "Delete", "danger"]
+  ]) {
+    const button = el("button", `small-button ${style}`.trim(), label);
+    button.type = "button";
+    button.dataset.action = action;
+    button.setAttribute("aria-label", `${label} ${task.title}`);
+    actions.append(button);
+  }
+  article.append(info, actions);
+  return article;
+}
+function refresh() {
+  const visible = [...assignments].sort((a, b) => Number(a.completed) - Number(b.completed) || a.dueISO.localeCompare(b.dueISO));
+  ui.assignmentList.replaceChildren(...visible.map(createTaskCard));
+  if (visible.length === 0) ui.assignmentList.append(el("div", "empty", "No assignments yet. Add your first one on the right."));
+  const open = assignments.filter(a => !a.completed);
+  ui.upcomingCount.textContent = String(open.length);
+  ui.completedCount.textContent = String(assignments.length - open.length);
+  const start = localISO(new Date());
+  ui.dueSoonCount.textContent = String(open.filter(a => a.dueISO >= start && a.dueISO <= offsetISO(3)).length);
+  ui.listLabel.textContent = `${assignments.length} total`;
+}
+function resetForm() {
+  editingId = null;
+  ui.assignmentForm.reset();
+  ui.formHeading.textContent = "New assignment";
+  ui.formIntro.textContent = "Add a task and see it appear on your dashboard immediately.";
+  ui.submitForm.innerHTML = "Add assignment <span>→</span>";
+  ui.cancelEdit.classList.add("hidden");
+}
+function beginEdit(task) {
+  editingId = task.id;
+  ui.course.value = task.course;
+  ui.title.value = task.title;
+  ui.dueDate.value = task.dueISO;
+  ui.time.value = task.time;
+  ui.difficulty.value = task.difficulty;
+  ui.formHeading.textContent = "Edit assignment";
+  ui.formIntro.textContent = "Update details while keeping the assignment's current completion status.";
+  ui.submitForm.innerHTML = "Save changes <span>→</span>";
+  ui.cancelEdit.classList.remove("hidden");
+  ui.formPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+  ui.course.focus({ preventScroll: true });
+}
+function commit() {
+  const ok = persist(assignments);
+  refresh();
+  return ok;
+}
+ui.assignmentList.addEventListener("click", (event) => {
+  const btn = event.target.closest("button[data-action]");
+  if (!btn) return;
+  const card = btn.closest(".assignment");
+  if (!card) return;
+  const task = assignments.find(a => a.id === card.dataset.id);
+  if (!task) return;
+  if (btn.dataset.action === "toggle") {
+    task.completed = !task.completed;
+    commit();
+    showMessage(task.completed ? "Assignment marked complete." : "Assignment reopened.");
+  } else if (btn.dataset.action === "edit") {
+    beginEdit(task);
+  } else if (btn.dataset.action === "delete") {
+    if (!window.confirm(`Delete “${task.title}”? This cannot be undone.`)) return;
+    assignments = assignments.filter(a => a.id !== task.id);
+    if (editingId === task.id) resetForm();
+    commit();
+    showMessage("Assignment deleted.");
+  }
+});
+ui.assignmentForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const course = ui.course.value.trim();
+  const title = ui.title.value.trim();
+  const dueISO = ui.dueDate.value;
+  if (!course || !title || !/^\d{4}-\d{2}-\d{2}$/.test(dueISO)) {
+    showMessage("Please enter a course, assignment name and valid due date.", true);
+    return;
+  }
+  const details = {course, title, dueISO, time: ui.time.value, difficulty: ui.difficulty.value};
+  const existing = editingId && assignments.find(a => a.id === editingId);
+  if (existing) Object.assign(existing, details); // keep existing completion status and ID
+  else assignments.push({id: newId(), ...details, completed: false});
+  const saved = commit();
+  showMessage(`${existing ? "Assignment updated" : "Assignment added"}.${saved ? " Saved in this browser." : " Browser storage unavailable; session only."}`);
+  resetForm();
+});
+document.getElementById("openForm").addEventListener("click", () => {
+  ui.formPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+  ui.course.focus({ preventScroll: true });
+});
+ui.cancelEdit.addEventListener("click", resetForm);
+ui.resetDemo.addEventListener("click", () => {
+  if (!window.confirm("Reset assignments to the sample data? Your changes will be lost.")) return;
+  assignments = sampleAssignments();
+  resetForm();
+  commit();
+  showMessage("Sample data restored. Ready for another demo.");
+});
+refresh();
+
+</script>
+</body>
+</html>

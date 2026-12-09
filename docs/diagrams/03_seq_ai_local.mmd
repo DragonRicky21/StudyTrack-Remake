@@ -1,0 +1,20 @@
+sequenceDiagram
+  autonumber
+  actor Student
+  participant UI as Browser UI
+  participant API as Plan API
+  participant DB as PostgreSQL
+  participant ML as Local ML model
+  Student->>UI: Enter available minutes
+  UI->>API: POST /api/plan (external opt-in=false)
+  API->>DB: Query user's open assignments
+  DB-->>API: Due dates, time and difficulty
+  API->>ML: Score numeric scheduling features
+  ML-->>API: Ordered IDs + confidence
+  alt Confidence >= 0.70
+    API-->>UI: ML suggestions with explanations and disclaimer
+  else Confidence < 0.70 or model error
+    API->>API: Deadline-first bounded time allocation
+    API-->>UI: Deterministic fallback with notice
+  end
+  UI-->>Student: Display editable suggestions

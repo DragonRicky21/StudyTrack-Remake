@@ -1,0 +1,40 @@
+erDiagram
+    STUDENT_ACCOUNT ||--o{ ASSIGNMENT : owns
+    STUDENT_ACCOUNT ||--o{ STUDY_PLAN : requests
+    STUDY_PLAN ||--o{ PLAN_ITEM : contains
+    ASSIGNMENT ||--o{ PLAN_ITEM : referenced_by
+    STUDENT_ACCOUNT {
+      uuid id PK
+      string email UK
+      string password_hash
+      datetime created_at
+    }
+    ASSIGNMENT {
+      uuid id PK
+      uuid owner_id FK
+      string course
+      string title
+      date due_date
+      int estimated_minutes
+      string difficulty
+      string status
+      datetime created_at
+      datetime updated_at
+    }
+    STUDY_PLAN {
+      uuid id PK
+      uuid owner_id FK
+      int available_minutes
+      decimal confidence
+      string plan_source
+      string notice
+      datetime created_at
+    }
+    PLAN_ITEM {
+      uuid id PK
+      uuid study_plan_id FK
+      uuid assignment_id FK
+      int position
+      int suggested_minutes
+      string explanation
+    }

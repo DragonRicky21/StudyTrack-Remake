@@ -1,0 +1,26 @@
+sequenceDiagram
+    actor Student
+    participant UI as Web UI
+    participant API as Planning API
+    participant Planner as Planner Service
+    participant AI as External AI Provider
+    Student->>UI: Request plan + available minutes
+    UI->>API: POST /study-plans
+    API->>Planner: Validate data + sanitize inputs
+    alt Missing / invalid planning inputs
+      Planner-->>API: Field-specific validation error
+    else Inputs valid
+      Planner->>AI: Request candidate (8s max)
+      alt Timeout / provider error
+        Planner->>Planner: Deterministic deadline-first plan
+      else Candidate received
+        AI-->>Planner: Proposed order / rationale
+        Planner->>Planner: Validate, calculate confidence
+        alt Confidence < 0.70 or invalid result
+          Planner->>Planner: Deterministic deadline-first plan
+        end
+      end
+      Planner-->>API: Safe plan + notice and source
+    end
+    API-->>UI: Result or validation message
+    UI-->>Student: Explain suggested plan or fallback

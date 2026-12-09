@@ -1,0 +1,16 @@
+sequenceDiagram
+    actor Student
+    participant UI as Web UI
+    participant API as Assignment API
+    participant DB as Data Store
+    Student->>UI: Open dashboard
+    UI->>API: GET /assignments
+    API->>DB: Read active records scoped to owner
+    DB-->>API: Owned assignments
+    API->>API: Calculate overdue flags and ordering
+    API-->>UI: List + metadata
+    alt No active assignments
+      UI-->>Student: Show empty state
+    else Active assignments
+      UI-->>Student: Show list, status and due dates
+    end

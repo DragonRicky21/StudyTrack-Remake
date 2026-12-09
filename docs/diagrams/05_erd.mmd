@@ -1,0 +1,20 @@
+erDiagram
+  USER ||--o{ ASSIGNMENT : owns
+  USER {
+    int id PK
+    string name
+    string email UK
+    string password_hash
+    datetime created_at
+  }
+  ASSIGNMENT {
+    int id PK
+    int user_id FK
+    string course
+    string title
+    date due_date
+    int estimated_minutes
+    string difficulty
+    boolean completed
+    datetime created_at
+  }

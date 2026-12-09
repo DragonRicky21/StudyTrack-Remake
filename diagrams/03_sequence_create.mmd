@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor Student
+    participant UI as Web UI
+    participant API as Assignment API
+    participant Auth as Auth Service
+    participant DB as Data Store
+    Student->>UI: Enter required fields and submit
+    UI->>API: POST /assignments
+    API->>Auth: Validate session and owner
+    Auth-->>API: Identity or denial
+    alt Invalid data or unauthorized
+      API-->>UI: Field errors / 401
+      UI-->>Student: Show actionable error
+    else Valid
+      API->>DB: Insert owned assignment
+      DB-->>API: Saved ID
+      API-->>UI: 201 + assignment
+      UI-->>Student: Show new dashboard item
+    end

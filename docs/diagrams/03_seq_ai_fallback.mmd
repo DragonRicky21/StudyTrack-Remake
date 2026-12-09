@@ -1,0 +1,27 @@
+sequenceDiagram
+  autonumber
+  actor Student
+  participant UI as Browser UI
+  participant API as Plan API
+  participant DB as PostgreSQL
+  participant AI as External AI (opt-in)
+  Student->>UI: Tick external AI checkbox and request plan
+  UI->>API: POST /api/plan (external opt-in=true)
+  API->>DB: Query only student's active assignments
+  DB-->>API: Planning details
+  API->>API: Remove account identifiers and secrets
+  alt External AI key configured
+    API->>AI: HTTPS bounded request, timeout 7s
+    alt JSON valid and self-reported confidence >=0.70
+      AI-->>API: Ranked assignment IDs and reasons
+      API-->>UI: AI suggestions with disclaimer
+    else Timeout, malformed, low confidence or invalid IDs
+      AI-->>API: Error or rejected reply
+      API->>API: Deadline-first fallback
+      API-->>UI: Fallback and reason
+    end
+  else No key configured
+    API->>API: Deadline-first fallback
+    API-->>UI: Fallback and availability notice
+  end
+  UI-->>Student: Display plan; no changes to assignments

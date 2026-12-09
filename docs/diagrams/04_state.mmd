@@ -1,0 +1,15 @@
+stateDiagram-v2
+  [*] --> NotStarted: Add assignment
+  NotStarted --> InProgress: Begin coursework (conceptual)
+  InProgress --> Completed: Mark complete
+  NotStarted --> Completed: Mark complete directly
+  Completed --> NotStarted: Reopen
+  InProgress --> NotStarted: Reset progress (conceptual)
+  NotStarted --> Deleted: Confirm delete
+  InProgress --> Deleted: Confirm delete
+  Completed --> Deleted: Confirm delete
+  Deleted --> [*]
+  note right of InProgress
+    Not persisted in the current MVP:
+    only open/completed are stored.
+  end note

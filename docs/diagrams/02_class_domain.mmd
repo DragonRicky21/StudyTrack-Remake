@@ -1,0 +1,20 @@
+classDiagram
+  class User {
+    +int id
+    +str name
+    +str email
+    +str password_hash
+    +datetime created_at
+  }
+  class Assignment {
+    +int id
+    +int user_id
+    +str course
+    +str title
+    +date due_date
+    +int estimated_minutes
+    +str difficulty
+    +bool completed
+    +datetime created_at
+  }
+  User "1" --> "0..*" Assignment : owns

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudyTrack student assignment planner prototype">
+  <title>StudyTrack | Working Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">S<span>•</span></div><div><strong>StudyTrack</strong><small>Student productivity</small></div></div>
+      <p class="section-caption">WORKSPACE</p>
+      <nav aria-label="Primary navigation">
+        <div class="nav-link selected"><span class="nav-icon">▦</span> Dashboard <span class="nav-dot"></span></div>
+        <div class="nav-link muted-nav"><span class="nav-icon">✦</span> AI Study Planner <span class="coming">Later</span></div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="progress-icon">✓</div>
+        <strong>November 6 checkpoint</strong>
+        <p>Add, edit, complete, reopen and delete assignments.</p>
+        <div class="future">AI planner not implemented</div>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="upperline"><span class="crumb">Workspace <span>/</span> Dashboard</span><span class="prototype-pill"><span class="green-dot"></span> WORKING PROTOTYPE</span></div>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">YOUR STUDY WORKSPACE</p>
+          <h1>Stay ahead of<br><em>every deadline.</em></h1>
+          <p>One clear place to organize coursework, track progress, and see what's next.</p>
+          <button id="openForm" class="hero-button" type="button"><span>＋</span> Add assignment</button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-card card-one"><span class="art-square green">✓</span><span><b>Submit assignment</b><i>Completed</i></span></div>
+          <div class="art-card card-two"><span class="art-square purple">▦</span><span><b>Upcoming deadline</b><i>Plan ahead</i></span></div>
+          <div class="art-spark">✦</div>
+        </div>
+      </section>
+      <section class="stat-grid" aria-label="Assignment summary">
+        <article class="stat"><span class="stat-icon purple-icon">▤</span><div><span class="stat-label">To do</span><strong id="upcomingCount">0</strong><small>Open assignments</small></div></article>
+        <article class="stat"><span class="stat-icon peach-icon">◷</span><div><span class="stat-label">Due soon</span><strong id="dueSoonCount">0</strong><small>Within 3 days</small></div></article>
+        <article class="stat"><span class="stat-icon green-icon">✓</span><div><span class="stat-label">Completed</span><strong id="completedCount">0</strong><small>Finished assignments</small></div></article>
+      </section>
+      <section class="work-grid">
+        <div class="panel assignments-panel">
+          <div class="panel-head"><div><p class="eyebrow">STAY ON TRACK</p><h2>Assignments</h2></div><span id="listLabel" class="section-badge">Demo data</span></div>
+          <p class="panel-sub">Manage your assignments below. All changes are saved in this browser.</p>
+          <div id="assignmentList" class="assignment-list" aria-live="polite"></div>
+        </div>
+        <div class="panel form-panel" id="formPanel">
+          <div class="panel-head"><div><p class="eyebrow">ORGANIZE YOUR WORK</p><h2 id="formHeading">New assignment</h2></div><span class="form-decor">＋</span></div>
+          <p id="formIntro" class="panel-sub">Add a task and see it appear on your dashboard immediately.</p>
+          <form id="assignmentForm">
+            <label for="course">Course</label><input id="course" name="course" placeholder="e.g. COMP 425" maxlength="80" autocomplete="off" required>
+            <label for="title">Assignment name</label><input id="title" name="title" placeholder="e.g. Design report" maxlength="140" autocomplete="off" required>
+            <div class="field-row"><div><label for="dueDate">Due date</label><input id="dueDate" name="dueDate" type="date" required></div><div><label for="time">Estimated time</label><select id="time" name="time"><option>30 min</option><option>1 hour</option><option selected>2 hours</option><option>3 hours</option><option>4+ hours</option></select></div></div>
+            <label for="difficulty">Difficulty</label><select id="difficulty" name="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
+            <button type="submit" id="submitForm" class="primary-button">Add assignment <span>→</span></button>
+            <button type="button" id="cancelEdit" class="secondary-button hidden">Cancel editing</button>
+          </form>
+          <p id="message" class="message hidden" role="status" aria-live="polite"></p>
+          <div class="storage-note"><span>▣</span><p><strong>Saved in your browser</strong><br>Changes survive page refreshes on this device. No online accounts or cross-device sync yet.</p></div>
+        </div>
+      </section>
+      <section class="bottomline"><div><strong>Prototype scope</strong> <span>✓ Add</span><span>✓ Edit</span><span>✓ Complete / Reopen</span><span>✓ Delete</span><span>✓ Browser storage</span></div><button type="button" id="resetDemo">↺ Reset sample data</button></section>
+      <p class="footer-note">StudyTrack · COMP 425 · Rafael Ramirez &amp; Ricardo Jimenez · AI study planning is planned for a later milestone.</p>
+    </main>
+  </div>
+</body>
+</html>
