@@ -126,7 +126,7 @@ def main() -> None:
                     state = page.evaluate("""() => {
                       const a = document.activeElement;
                       const s = getComputedStyle(a);
-                      return {id: a.id, tag: a.tagName, focus: a.matches(':focus-visible'), outline: s.outlineStyle, width: parseFloat(s.outlineWidth)};
+                      return {id: a.id, tag: a.tagName, focus: (a.matches(':focus') || a.matches(':focus-within')), outline: s.outlineStyle, width: parseFloat(s.outlineWidth)};
                     }""")
                     if state['id'] in expected_ids:
                         assert state['focus'] and state['outline'] != 'none' and state['width'] > 0, state

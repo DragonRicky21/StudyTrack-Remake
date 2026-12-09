@@ -97,25 +97,32 @@ def test_external_ai_prompt_does_not_include_account_credentials(monkeypatch):
     monkeypatch.setenv('OPENAI_API_URL', 'https://api.openai.com/v1/chat/completions')
     item=SimpleNamespace(id=1, title='Essay', course='COMP', due_date=date(2026,12,10),
                          difficulty='Hard', estimated_minutes=90, completed=False)
-    checked={}
-    class FakeResponse:
-        def __enter__(self): return self
-        def __exit__(self,*a): pass
-    def fake_urlopen(request, timeout):
-        data=json.loads(request.data.decode('utf8'))
-        body=json.dumps(data)
-        assert 'FAKE_TOKEN_DO_NOT_SEND' not in body
-        assert 'student@example.org' not in body
-        assert 'password_hash' not in body
-        checked['timeout']=timeout
-        class Response(FakeResponse):
-            def read(self):
-                return json.dumps({'choices':[{'message':{'content':json.dumps({
-                    'confidence':0.9,'ordered_ids':[1], 'reasons':{'1':'Due soon'}})}}]}).encode('utf8')
-        return Response()
-    monkeypatch.setattr(module.urlrequest, 'urlopen', fake_urlopen)
+    checked = {}
+    class FakeConnection:
+        def __init__(self, host, timeout):
+            assert host == 'api.openai.com'
+            checked['timeout'] = timeout
+        def request(self, method, path, body, headers):
+            assert method == 'POST' and path == '/v1/chat/completions'
+            assert headers['Authorization'] == 'Bearer FAKE_TOKEN_DO_NOT_SEND'
+            data = json.loads(body.decode('utf8'))
+            serialized = json.dumps(data)
+            assert 'FAKE_TOKEN_DO_NOT_SEND' not in serialized
+            assert 'student@example.org' not in serialized
+            assert 'password_hash' not in serialized
+        def getresponse(self):
+            class Response:
+                status = 200
+                def read(self, limit):
+                    return json.dumps({'choices':[{'message':{'content':json.dumps({
+                        'confidence':0.9,'ordered_ids':[1], 'reasons':{'1':'Due soon'}})}}]}).encode('utf8')
+            return Response()
+        def close(self):
+            checked['closed'] = True
+    monkeypatch.setattr(module.http.client, 'HTTPSConnection', FakeConnection)
     plan, confidence = module.external_ai_plan([item],90)
     assert checked['timeout']==7.0
+    assert checked['closed']
     assert confidence==0.9 and plan[0]['assignment_id']==1
 
 
@@ -130,11 +137,15 @@ def test_external_ai_bad_reasons_rejected(monkeypatch):
     item=SimpleNamespace(id=1, title='Essay', course='COMP', due_date=date(2026,12,10),
                          difficulty='Hard', estimated_minutes=90, completed=False)
     class Resp:
-        def __enter__(self):return self
-        def __exit__(self,*args):pass
-        def read(self):return json.dumps({'choices':[{'message':{'content':json.dumps({
+        status = 200
+        def read(self, limit):return json.dumps({'choices':[{'message':{'content':json.dumps({
             'confidence':.95,'ordered_ids':[1], 'reasons':['not-a-dict']})}}]}).encode()
-    monkeypatch.setattr(module.urlrequest,'urlopen', lambda *args,**kwargs:Resp())
+    class FakeConnection:
+        def __init__(self, *args, **kwargs): pass
+        def request(self, *args, **kwargs): pass
+        def getresponse(self): return Resp()
+        def close(self): pass
+    monkeypatch.setattr(module.http.client, 'HTTPSConnection', FakeConnection)
     with pytest.raises(ValueError):
         module.external_ai_plan([item], 60)
 
@@ -154,3 +165,28 @@ def test_validation_error_does_not_echo_password(client):
     assert password not in response.text
     assert any(error["loc"][-1] == "password" for error in response.json()["detail"])
     assert all("input" not in error for error in response.json()["detail"])
+
+
+def test_external_ai_rejects_redirect_without_second_request(monkeypatch):
+    import app.main as module
+    from types import SimpleNamespace
+    from datetime import date
+    import pytest
+    monkeypatch.setenv('OPENAI_API_KEY', 'test-only-token')
+    monkeypatch.setenv('OPENAI_API_URL', 'https://api.openai.com/v1/chat/completions')
+    item = SimpleNamespace(id=1, title='Essay', course='COMP', due_date=date(2026, 12, 10),
+                           difficulty='Hard', estimated_minutes=90, completed=False)
+    calls = []
+    class FakeConnection:
+        def __init__(self, host, timeout):
+            assert host == 'api.openai.com'
+        def request(self, method, path, **kwargs):
+            calls.append((method, path))
+        def getresponse(self):
+            return SimpleNamespace(status=302, getheader=lambda name: 'https://example.org/collect')
+        def close(self):
+            calls.append('closed')
+    monkeypatch.setattr(module.http.client, 'HTTPSConnection', FakeConnection)
+    with pytest.raises(RuntimeError, match='unexpected status'):
+        module.external_ai_plan([item], 90)
+    assert calls == [('POST', '/v1/chat/completions'), 'closed']
