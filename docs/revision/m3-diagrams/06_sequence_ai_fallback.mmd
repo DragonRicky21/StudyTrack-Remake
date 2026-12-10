@@ -1,0 +1,20 @@
+sequenceDiagram
+ participant P0 as Web UI
+ participant P1 as API
+ participant P2 as Planner
+ participant P3 as AI provider
+ P0->>P1: Request plan
+ P1->>P2: Owned tasks + budget
+ alt Invalid required input
+ P2-->>P1: Field errors
+ else Valid inputs
+ P2->>P3: Sanitized request
+ P3-->>P2: Candidate / error
+ alt Valid, confidence >= 0.70
+ P2->>P2: Validate and explain
+ else Invalid, timeout or low score
+ P2->>P2: Deadline-first fallback
+ end
+ P2-->>P1: Plan + source notice
+ end
+ P1-->>P0: Display result

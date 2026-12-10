@@ -1,5 +1,7 @@
 FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ARG STUDYTRACK_REVISION=local
+ENV STUDYTRACK_REVISION=${STUDYTRACK_REVISION}
 WORKDIR /service
 COPY requirements.txt requirements-dev.txt ./
 RUN pip install --no-cache-dir -r requirements-dev.txt

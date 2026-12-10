@@ -107,6 +107,35 @@ def main() -> None:
                 page.reload(wait_until='networkidle')
                 assert page.locator('.assignment').count() == 1
                 page.screenshot(path=str(OUTPUT / '06_persisted_reload.png'), full_page=True)
+                # Width checks include an actual saved assignment and interactive form.
+                for width in (360, 730, 1130, 1920):
+                    page.set_viewport_size({'width': width, 'height': 900})
+                    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), f'Horizontal overflow at {width}px'
+                    page.locator('#course').wait_for(state='visible')
+                    page.locator('#submitForm').wait_for(state='visible')
+                    if width in (360, 1920):
+                        page.screenshot(path=str(OUTPUT / f'viewport_{width}.png'), full_page=True)
+                print('PASS: responsive dashboard width checks at 360, 730, 1130 and 1920 px')
+                page.set_viewport_size({'width': 1440, 'height': 900})
+                page.evaluate('document.activeElement.blur()')
+                expected_ids = {'logoutBtn', 'openForm', 'course', 'title', 'dueDate', 'time',
+                                'difficulty', 'submitForm', 'planMinutes', 'allowAI'}
+                reached = set()
+                for _ in range(45):
+                    page.keyboard.press('Tab')
+                    state = page.evaluate("""() => {
+                      const a = document.activeElement;
+                      const s = getComputedStyle(a);
+                      return {id: a.id, tag: a.tagName, focus: (a.matches(':focus') || a.matches(':focus-within')), outline: s.outlineStyle, width: parseFloat(s.outlineWidth)};
+                    }""")
+                    if state['id'] in expected_ids:
+                        assert state['focus'] and state['outline'] != 'none' and state['width'] > 0, state
+                        reached.add(state['id'])
+                    if expected_ids <= reached:
+                        break
+                assert expected_ids <= reached, f'Unreachable controls: {expected_ids - reached}'
+                print('PASS: keyboard reachability and visible focus for main dashboard controls')
+
                 page.once('dialog', lambda dlg: dlg.accept())
                 page.get_by_role('button', name='Delete Final documentation and report').click()
                 page.get_by_text('No assignments yet.').wait_for(state='visible')

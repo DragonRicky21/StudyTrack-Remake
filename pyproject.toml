@@ -12,7 +12,7 @@ ignore = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"
-files = ["app/main.py"]
+files = ["app", "scripts/compose_verify.py", "scripts/ai_eval.py"]
 ignore_missing_imports = true
 follow_imports = "skip"
 disallow_untyped_defs = false

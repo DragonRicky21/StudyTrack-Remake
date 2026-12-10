@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import http.client
 import json
 import logging
 import os
@@ -12,12 +13,10 @@ from contextlib import asynccontextmanager
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Literal
-from urllib import error as urlerror
-from urllib import request as urlrequest
-from urllib.parse import urlparse
 
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String, create_engine, select
@@ -166,19 +165,27 @@ def external_ai_plan(items: list[Assignment], available_minutes: int) -> tuple[l
         + json.dumps({"available_minutes": available_minutes, "assignments": data})
     )
     endpoint = os.getenv("OPENAI_API_URL", "https://api.openai.com/v1/chat/completions")
-    parsed = urlparse(endpoint)
-    if parsed.scheme != "https" or parsed.hostname != "api.openai.com":
-        raise RuntimeError("External AI endpoint must be the trusted HTTPS api.openai.com host")
+    if endpoint != "https://api.openai.com/v1/chat/completions":
+        raise RuntimeError("External AI endpoint must be the trusted HTTPS chat completions URL")
     payload = {"model": os.getenv("OPENAI_MODEL", "gpt-4o-mini"), "temperature": 0,
                "response_format": {"type": "json_object"},
                "messages": [{"role": "user", "content": prompt}]}
-    req = urlrequest.Request(
-        endpoint, data=json.dumps(payload).encode("utf-8"),
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-        method="POST",
-    )
-    with urlrequest.urlopen(req, timeout=7.0) as response:  # noqa: S310 - fixed HTTPS endpoint
-        result = json.load(response)
+    # Fixed TLS host/path; HTTPSConnection does not automatically follow redirects.
+    connection = http.client.HTTPSConnection("api.openai.com", timeout=7.0)
+    try:
+        connection.request(
+            "POST", "/v1/chat/completions", body=json.dumps(payload).encode("utf-8"),
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        )
+        response = connection.getresponse()
+        if response.status != 200:
+            raise RuntimeError("External AI provider returned an unexpected status")
+        body = response.read(1_048_577)
+        if len(body) > 1_048_576:
+            raise ValueError("External AI response exceeds size limit")
+        result = json.loads(body)
+    finally:
+        connection.close()
     raw = json.loads(result["choices"][0]["message"]["content"])
     confidence = float(raw["confidence"])
     ordered_ids = raw["ordered_ids"]
@@ -228,6 +235,13 @@ def create_app(database_url: str | None = None, secret_key: str | None = None) -
                        same_site="lax", https_only=os.getenv("COOKIE_SECURE", "false").lower() == "true")
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
+        # Retain field-specific validation while never echoing raw input, including passwords.
+        details = [{"loc": list(error["loc"]), "msg": error["msg"], "type": error["type"]}
+                   for error in exc.errors()]
+        return JSONResponse(status_code=422, content={"detail": details})
+
     def db_session():
         with sessions() as db:
             yield db
@@ -256,6 +270,10 @@ def create_app(database_url: str | None = None, secret_key: str | None = None) -
     def health(db: Session = Depends(db_session)):
         db.execute(select(1)).one()
         return {"status": "ok", "database": "connected"}
+
+    @app.get("/version")
+    def version() -> dict[str, str]:
+        return {"revision": os.getenv("STUDYTRACK_REVISION", "local")}
 
     @app.post("/api/register", status_code=201)
     def register(payload: RegisterPayload, request: Request, db: Session = Depends(db_session)):
@@ -353,7 +371,7 @@ def create_app(database_url: str | None = None, secret_key: str | None = None) -
             return {"mode": "ai", "engine": "external_llm", "confidence": confidence, "items": suggestions,
                     "notice": "AI suggestions are optional and can be adjusted. Confidence is model-reported, not calibrated."}
         except (RuntimeError, ValueError, KeyError, TypeError, IndexError, TimeoutError,
-                urlerror.URLError, json.JSONDecodeError) as exc:
+                OSError, http.client.HTTPException, json.JSONDecodeError) as exc:
             logger.warning("AI recommendation unavailable: %s", type(exc).__name__)
             return {"mode": "fallback", "engine": "deadline", "confidence": None, "items": fallback,
                     "notice": "AI unavailable; showing a deadline-first plan. Your assignments were not changed."}

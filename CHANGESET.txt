@@ -1,0 +1,48 @@
+StudyTrack post-grading revision
+Base export f7ff9193a2cd6a6cad8995cc79dee6756117c4a0
+
+Modified/new files (paths relative to repository root):
+.github/workflows/ci-cd.yml
+.github/workflows/cloud-smoke.yml
+Dockerfile
+README.md
+app/main.py
+app/planner.py
+app/static/style.css
+docker-compose.yml
+docs/deployment.md
+docs/revision/README.md
+docs/revision/m3-diagrams/01_container.mmd
+docs/revision/m3-diagrams/02a_account.mmd
+docs/revision/m3-diagrams/02b_assignment.mmd
+docs/revision/m3-diagrams/02c_planner.mmd
+docs/revision/m3-diagrams/03_sequence_create.mmd
+docs/revision/m3-diagrams/04_sequence_dashboard.mmd
+docs/revision/m3-diagrams/05_sequence_manage.mmd
+docs/revision/m3-diagrams/06_sequence_ai_fallback.mmd
+docs/revision/m3-diagrams/07_state.mmd
+docs/revision/m3-diagrams/08_erd.mmd
+docs/revision/m3-diagrams/09_deployment.mmd
+docs/revision/m3-diagrams/10_ai_pipeline.mmd
+docs/revision/m3-diagrams/11_final_deployment.mmd
+docs/team-process.md
+docs/testing.md
+evidence/revision/README.md
+evidence/revision/baseline-pytest.txt
+evidence/revision/browser-bridge.txt
+evidence/revision/browser-direct.txt
+evidence/revision/environment.txt
+evidence/revision/local-performance.txt
+evidence/revision/revised-pytest.txt
+evidence/revision/synthetic-evaluation.json
+pyproject.toml
+scripts/compose_verify.py
+scripts/load_test.js
+scripts/run_e2e.py
+scripts/test_all.sh
+tests/test_ai_and_security.py
+tests/test_api.py
+tests/test_postgresql.py
+CHANGESET.txt
+
+No shared repository files were deleted.

@@ -1,0 +1,2 @@
+Local API GET of 500 assignments: median=12.5ms, max=129.1ms
+Note: local SQLite/TestClient, not production latency or browser render.

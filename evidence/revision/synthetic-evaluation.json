@@ -1,0 +1,4 @@
+{
+  "samples": 500,
+  "accuracy_against_synthetic_labels": 0.98
+}

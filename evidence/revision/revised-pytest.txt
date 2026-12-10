@@ -1,0 +1,18 @@
+...............................................ssss....                  [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name              Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------
+app/__init__.py       0      0      0      0   100%
+app/main.py         274     13     44      6    93%   110, 188, 197, 210, 216->224, 220-223, 249-250, 280-282
+app/planner.py       66      0     10      0   100%
+-------------------------------------------------------------
+TOTAL               340     13     54      6    95%
+Required test coverage of 70.0% reached. Total coverage: 94.67%
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_postgresql.py:50: Set TEST_POSTGRES_URL to an isolated PostgreSQL test database
+SKIPPED [1] tests/test_postgresql.py:64: Set TEST_POSTGRES_URL to an isolated PostgreSQL test database
+SKIPPED [1] tests/test_postgresql.py:78: Set TEST_POSTGRES_URL to an isolated PostgreSQL test database
+SKIPPED [1] tests/test_postgresql.py:87: Set TEST_POSTGRES_URL to an isolated PostgreSQL test database
+51 passed, 4 skipped in 2.69s

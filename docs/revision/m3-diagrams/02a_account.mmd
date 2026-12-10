@@ -1,0 +1,21 @@
+classDiagram
+ class StudentAccount {
+  +id: ID
+  +email: string
+  +passwordHash: string
+  +createdAt: datetime
+  +authenticate()
+ }
+ class AccountService {
+  +register(email, password)
+  +authenticate(credentials)
+  +endSession()
+ }
+ class SessionContext {
+  +studentId: ID
+  +isAuthenticated()
+  +clear()
+ }
+ AccountService --> StudentAccount : authenticates
+ AccountService --> SessionContext : manages
+ SessionContext --> StudentAccount : identifies

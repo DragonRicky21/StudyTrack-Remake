@@ -13,6 +13,11 @@ services:
       db:
         condition: service_healthy
     restart: on-failure
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3).read()"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
   db:
     image: postgres:16-alpine
     environment:

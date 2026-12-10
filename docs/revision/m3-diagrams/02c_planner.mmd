@@ -1,0 +1,30 @@
+classDiagram
+ class StudyPlanRequest {
+  +availableMinutes: int
+  +assignmentIds: ID[]
+  +validate()
+ }
+ class PlannerService {
+  +generate(request)
+  +validateCandidate()
+  +deadlineFallback()
+ }
+ class StudyPlan {
+  +confidence: decimal
+  +source: string; notice
+  +items: PlanItem[]
+ }
+ class PlanItem {
+  +assignmentId: ID
+  +position: int
+  +suggestedMinutes: int
+  +explanation: string
+ }
+ class AIProviderGateway {
+  +requestCandidate()
+  +timeout handling
+ }
+ StudyPlanRequest --> PlannerService : input
+ PlannerService --> StudyPlan : returns
+ StudyPlan "1" *-- "1..*" PlanItem
+ PlannerService --> AIProviderGateway : optional

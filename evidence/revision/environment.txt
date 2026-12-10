@@ -1,0 +1,5 @@
+Revision verification, December 9, 2026
+Source ZIP commit: f7ff9193a2cd6a6cad8995cc79dee6756117c4a0
+Local Python: 3.13.5; baseline and revised tests use temporary SQLite files.
+Docker, PostgreSQL server, psycopg, Ruff, Mypy, k6 and security audit tools were unavailable locally. Dependency installation could not retrieve packages. Browser direct and bridge navigation blocked by environment; no browser pass claimed. No GitHub/Railway write access used.
+Python compileall, Node application syntax, k6 script syntax and YAML parse completed locally; YAML parsing is not a GitHub Actions run.
