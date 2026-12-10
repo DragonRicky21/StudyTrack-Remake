@@ -172,3 +172,14 @@ jobs:
           SOURCE_IMAGE: ${{ steps.image.outputs.sha }}
           RELEASE_IMAGE: ${{ steps.image.outputs.release }}
         run: docker buildx imagetools create --tag "$RELEASE_IMAGE" "$SOURCE_IMAGE"
+  deploy:
+    needs: image
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Deploy production image to Railway
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: npx -y @railway/cli@latest redeploy --service studytrack-remake --yes
