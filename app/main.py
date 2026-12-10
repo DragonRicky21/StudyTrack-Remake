@@ -211,6 +211,8 @@ def external_ai_plan(items: list[Assignment], available_minutes: int) -> tuple[l
 
 def create_app(database_url: str | None = None, secret_key: str | None = None) -> FastAPI:
     url = database_url or os.getenv("DATABASE_URL") or "sqlite:///./studytrack_local.db"
+    if url.startswith(("postgresql://", "postgres://")):
+        url = "postgresql+psycopg://" + url.split("://", 1)[1]
     secret = secret_key or os.getenv("SESSION_SECRET", "")
     if not secret:
         raise RuntimeError("Set SESSION_SECRET in your .env file")
